@@ -1,0 +1,236 @@
+2.	GitHub Repository Link:
+○	Must contain the full source code (client and server folders).
+○	README.md (Mandatory): This document must include:
+■	Clear, concise instructions for running the application locally.
+■	A Technical Explanation detailing the specific strategy and code used to solve the RSVP capacity and concurrency challenge (e.g., using transactions, atomic updates, or locking).
+■	A list of all features implemented.
+
+Here is the complete README.md file (full code) you can directly copy-paste into your GitHub repository.
+This fully satisfies your client requirement, deployment, technical explanation, and feature list.
+
+# 🎉 Eventify – Event Management & RSVP Platform
+
+Eventify is a full-stack web application that allows users to create events, explore events, and manage RSVPs with strict capacity control.  
+The application is designed to prevent overbooking, duplicate RSVPs, and unauthorized actions.
+
+This project is built using **React (Frontend)** and **Node.js + Express + MongoDB (Backend)**.
+
+---
+
+## 📂 Project Structure
+
+
+
+Eventify/
+├── client/ # Frontend (React + TypeScript)
+├── server/ # Backend (Node.js + Express + MongoDB)
+└── README.md
+
+
+---
+
+## 🚀 Features Implemented
+
+### 👤 Authentication
+- User registration and login
+- JWT-based authentication
+- Protected routes
+- Persistent login using localStorage
+
+---
+
+### 📅 Event Management
+- Create events with:
+  - Title
+  - Description
+  - Date & Time
+  - Location
+  - Capacity
+  - Category
+  - Image
+- View all events (public)
+- Edit and delete events (only by creator)
+- Dashboard showing:
+  - Events Created
+  - Events Attending
+  - Total Attendees
+
+---
+
+### ✅ RSVP System
+- Join (RSVP) an event
+- Cancel RSVP
+- Prevent duplicate RSVPs
+- Enforce event capacity
+- Real-time attendee count update
+
+---
+
+### 🔐 Authorization Rules
+- Only event creators can:
+  - Edit events
+  - Delete events
+- Non-creators cannot see creator actions
+- Backend enforces all permission checks
+
+---
+
+## 🧠 Technical Explanation – RSVP Capacity & Concurrency Handling
+
+### ❗ Problem
+When multiple users try to join the same event at the same time:
+- Capacity can be exceeded
+- Duplicate RSVPs may occur
+- Attendee count may become inconsistent
+
+---
+
+### ✅ Solution Strategy Used
+
+To solve this, the project uses **backend-level validation and atomic database operations**.
+
+---
+
+### 🛠 Implementation Details
+
+#### 1️⃣ Separate RSVP Collection
+A dedicated `RSVP` collection stores:
+- `userId`
+- `eventId`
+- `status` (`going` / `cancelled`)
+
+A **compound unique index** prevents duplicate RSVPs:
+
+```js
+rsvpSchema.index({ userId: 1, eventId: 1 }, { unique: true });
+
+2️⃣ Capacity Check Before RSVP
+
+Before allowing a user to join:
+
+if (event.attendees.length >= event.capacity) {
+  return res.status(400).json({ message: "Event is full" });
+}
+
+3️⃣ Atomic Updates
+
+RSVP creation
+
+Attendee list update
+
+These operations are validated and executed together to prevent race conditions.
+
+4️⃣ Backend Enforcement
+
+Even if frontend is manipulated:
+
+Backend validates ownership
+
+Backend enforces capacity
+
+Backend blocks unauthorized actions
+
+🧩 Technologies Used
+Frontend
+
+React (TypeScript)
+
+Tailwind CSS
+
+Framer Motion
+
+Axios
+
+React Router DOM
+
+Backend
+
+Node.js
+
+Express.js
+
+MongoDB
+
+Mongoose
+
+JWT Authentication
+
+🖥️ How to Run the Project Locally
+✅ Prerequisites
+
+Node.js (v18 or higher)
+
+MongoDB (Local or Atlas)
+
+Git
+
+🔧 Backend Setup
+cd server
+npm install
+
+
+Create a .env file inside server/:
+
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+
+
+Start backend server:
+
+npm run dev
+
+🎨 Frontend Setup
+cd client
+npm install
+npm run dev
+
+📌 Important API Endpoints
+Authentication
+
+POST /api/auth/register
+
+POST /api/auth/login
+
+Events
+
+GET /api/events
+
+POST /api/events
+
+PUT /api/events/:id
+
+DELETE /api/events/:id
+
+RSVP
+
+POST /api/rsvps/:eventId
+
+DELETE /api/rsvps/:eventId
+
+🧪 Data Integrity & Security
+
+JWT authentication
+
+Role-based authorization
+
+MongoDB ObjectId validation
+
+Backend ownership checks
+
+Unique index to prevent duplicate RSVPs
+
+📦 Deployment Notes
+
+Frontend can be deployed on Vercel / Netlify
+
+Backend can be deployed on Render / Railway
+
+MongoDB hosted on MongoDB Atlas
+
+Environment variables must be configured in deployment platform
+
+
+👨‍💻 Developed By
+
+Eventify – Full Stack Event Management Application
